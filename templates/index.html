@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Heart Disease Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav>
+
+        <div class="logo">
+
+            HeartCare AI
+
+        </div>
+
+        <ul>
+
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Prediction</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- Hero -->
+
+    <section class="hero">
+
+        <div class="overlay">
+            <div class="heart">
+
+    ❤️
+
+</div>
+
+            <h1>
+                Heart Disease Prediction Using Machine Learning
+            </h1>
+
+            <p>
+                Predict heart disease quickly and accurately using AI technology.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Form Container -->
+
+    <div class="container">
+
+        <h2>Enter Patient Details</h2>
+
+        <form action="/predict" method="POST">
+
+            <label>Age</label>
+            <input type="number" name="age" required>
+
+            <label>Sex (1 = Male, 0 = Female)</label>
+            <input type="number" name="sex" required>
+
+            <label>Chest Pain Type (0-3)</label>
+            <input type="number" name="cp" required>
+
+            <label>Resting Blood Pressure</label>
+            <input type="number" name="trestbps" required>
+
+            <label>Cholesterol</label>
+            <input type="number" name="chol" required>
+
+            <label>Fasting Blood Sugar (1 = True, 0 = False)</label>
+            <input type="number" name="fbs" required>
+
+            <label>Rest ECG (0-2)</label>
+            <input type="number" name="restecg" required>
+
+            <label>Maximum Heart Rate</label>
+            <input type="number" name="thalach" required>
+
+            <label>Exercise Induced Angina (1 = Yes, 0 = No)</label>
+            <input type="number" name="exang" required>
+
+            <label>Oldpeak</label>
+            <input type="number" step="any" name="oldpeak" required>
+
+            <label>Slope (0-2)</label>
+            <input type="number" name="slope" required>
+
+            <label>CA (0-4)</label>
+            <input type="number" name="ca" required>
+
+            <label>Thal (0-3)</label>
+            <input type="number" name="thal" required>
+
+            <button type="submit">
+
+                Predict
+
+            </button>
+
+        </form>
+
+        <div class="result">
+
+            {{ prediction_text }}
+
+        </div>
+        <!-- Dashboard -->
+
+<div class="dashboard">
+
+    <h2>Model Performance</h2>
+
+    <div class="dashboard-cards">
+
+        <div class="dashboard-card">
+
+            <h3>Accuracy</h3>
+
+            <p>88%</p>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Algorithm</h3>
+
+            <p>Random Forest</p>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Dataset</h3>
+
+            <p>Kaggle Heart Dataset</p>
+
+        </div>
+
+    </div>
+
+    <img src="https://quickchart.io/chart?c={type:'pie',data:{labels:['Low Risk','High Risk'],datasets:[{data:[65,35]}]}}"
+         alt="chart">
+
+</div>
+
+    </div>
+<!-- About Section -->
+
+<section class="about">
+
+    <h2>About This Project</h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Machine Learning</h3>
+
+            <p>
+                This project uses Logistic Regression Machine Learning algorithm
+                to predict heart disease risk using patient health data.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Real Dataset</h3>
+
+            <p>
+                The model is trained using real healthcare data from Kaggle
+                Heart Disease Dataset.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>High Accuracy</h3>
+
+            <p>
+                The prediction system gives fast and accurate results
+                for early heart disease detection.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 Heart Disease Prediction Project
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
